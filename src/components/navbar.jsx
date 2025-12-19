@@ -1,13 +1,16 @@
-import logo from "../assets/images/Full logo.png";
+import logo from "../assets/images/Logo.png";
+import tab from "../assets/images/Mask group.png";
 import { useState, useEffect } from "react";
 import { NavLink } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 let navLink = [
   { id: "home", title: "Home" },
-  { id: "about", title: "About" },
-  { id: "resource", title: "Resources" },
-  { id: "contact", title: "Contact" },
-  { id: "partnership", title: "Partnership" },
+   { id: "approach", title: "Our Approach" },
+  { id: "how", title: "How it works" },
+  { id: "price", title: "Pricing" },
+  { id: "contact", title: "Contact Us" },
+  
 ];
 
 export default function Navbar() {
@@ -45,39 +48,40 @@ export default function Navbar() {
     >
       {/* DESKTOP */}
       <div className="container m-auto hidden lg:block py-4">
-        <div className="flex-wrap flex items-center justify-between">
-          <div>
-            <img src={logo} className="w-24" />
-          </div>
+        <div className="flex items-center  justify-between">
+           <Link to="home">  <div>
+         <img src={logo} className="max-w-full w-[90%] -ml-5" alt="logo" />
+          </div></Link>
 
-          <div className="flex items-center gap-[30px] flex-wrap">
+          <div className="flex flex-wrap items-center w-2/3">
+            <div className=" absolute  -z-10 ">
+            <img src={tab} className="max-w-full w-[90%]" alt="tab" />
+
+            </div>
+            <div className="flex items-center -mt-1 ml-16 gap-[10px] xl:gap-[40px] 2xl:gap-[60px] flex-nowrap">
             {navLink.map((link) => (
               <NavLink
                 key={link.id}
                 to={`/${link.id}`}
                 className={({ isActive }) =>
-                  isActive ? "yellow font-bold" : ""
+                  isActive ? " font-bold text-purple" : ""
                 }
               >
                 {link.title}
               </NavLink>
             ))}
-            <a
-              href="https://bit.ly/4oomRUg"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <button className="btn-yellow btn">Join the movement</button>
-            </a>
+           
+             <Link to="premium"> <button className="btn-purple btn"> Get Premium </button></Link>
+           
           </div>
-        </div>
+        </div></div>
       </div>
 
       {/* MOBILE */}
       <div className="lg:hidden w-full relative justify-between flex items-center container py-4">
-        <div>
-          <img src={logo} className="w-20" />
-        </div>
+         <Link to="home"><div>
+          <img src={logo} className="w-20"  alt="logo"/>
+        </div></Link> 
 
         <div
           className="z-50 absolute right-6 size-7 text-white"
@@ -128,12 +132,12 @@ export default function Navbar() {
             <div
               className={`sidebar justify-start py-28 px-12 flex-col flex bg-black fixed top-0 right-0 min-w-[200px] min-h-[1000vh] ring-2 ring-yellow w-full z-40`}
             >
-              {navLink.map((link, index) => (
+              {navLink.map((link) => (
                 <NavLink
                   key={link.id}
                   to={`/${link.id}`}
                   className={({ isActive }) =>
-                    isActive ? "font-bold text-yellow" : ""}
+                    isActive ? "font-bold text-purple" : ""}
 
                    onClick={() => settoggle((prev) => !prev)}
                 >
@@ -142,15 +146,11 @@ export default function Navbar() {
                 </NavLink>
               ))}
 
-              <a
-                href="https://bit.ly/4oomRUg"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <button className="btn-yellow btn">
-                  Join the movement
+               <Link to="premium">
+                <button  onClick={() => settoggle((prev) => !prev)} className="btn-purple btn">
+                 Get Premium
                 </button>
-              </a>
+             </Link>
             </div>
           </div>
         )}

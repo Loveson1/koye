@@ -7,7 +7,7 @@ const Layout = () => {
     <div>
       <Navbar />
       <Outlet />
-      <div className="bg-black"><Footer /></div>
+      <Footer />
     </div>
   );
 };

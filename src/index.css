@@ -4,37 +4,42 @@
 
 html, body {
   margin: 0 auto;
-  font-family: "Satoshi", "Boska";
+  font-family: "SpaceGrotesk", "IBMPlexSerif";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   box-sizing: border-box;
-  background-color: #efefef;
+  background-image: linear-gradient(to right bottom, #030712, #301463) ;
   overflow-x: hidden;
   padding: 0;
   scroll-behavior: smooth;
 }
 
 @font-face {
-  font-family: "Satoshi";
-  src: url("./assets/fonts/Satoshi-Regular.woff") format("woff"),
-    url("./assets/fonts/Satoshi-Regular.woff2") format("woff2")
-      url("./assets/fonts/Satoshi-Regular.ttf") format("truetype");
-  font-weight: normal;
+  font-family: "SpaceGrotesk";
+  src: url("./assets/fonts/SpaceGrotesk-Light.ttf") format("truetype");
+  font-weight: 300;
 }
 
 @font-face {
-  font-family: "Satoshi";
-  src: url("./assets/fonts/Satoshi-Bold.woff") format("woff"),
-    url("./assets/fonts/Satoshi-Bold.woff2") format("woff2")
-      url("./assets/fonts/Satoshi-Bold.ttf") format("truetype");
-  font-weight: bold;
+  font-family: "SpaceGrotesk";
+  src: url("./assets/fonts/SpaceGrotesk-Regular.ttf") format("truetype");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "SpaceGrotesk";
+  src: url("./assets/fonts/SpaceGrotesk-Medium.ttf") format("truetype");
+  font-weight: 500;
+} 
+
+ @font-face {
+  font-family: "SpaceGrotesk";
+  src: url("./assets/fonts/SpaceGrotesk-Bold.ttf") format("truetype");
+  font-weight: 700;
 }
 
 @font-face {
-  font-family: "Boska";
-  src: url("./assets/fonts/Boska-MediumItalic.woff") format("woff"),
-    url("./assets/fonts/Boska-MediumItalic.woff2") format("woff2"),
-    url("./assets/fonts/Boska-MediumItalic.ttf") format("truetype");
+  font-family: "IBMPlexSerif";
+  src: url("./assets/fonts/IBMPlexSerif-Italic.ttf") format("truetype");
   font-weight: normal;
 }
 
@@ -42,24 +47,18 @@ html, body {
   /* utility classes */
 
   .container {
-    @apply pt-[30px] sm:px-[50px] px-[24px] mx-auto;
+    @apply pt-[30px] sm:px-[70px] px-[24px] mx-auto;
   }
 
-  .yellow {
-    @apply text-yellow;
+  .purple {
+    @apply text-purple;
   }
-  .black {
-    @apply text-black;
+  .blue {
+    @apply text-blue;
   }
 
   .card {
-    @apply p-[24px] rounded-[15px] bg-yellow   border-none;
-  }
-  .card-blue {
-    @apply rounded-[15px] bg-blue   border-none;
-  }
-  .card-img {
-    @apply rounded-[15px]  bg-blue bg-cover hover:scale-[103%] duration-1000 p-[24px];
+    @apply p-[24px] rounded-[15px] font-l  border-none;
   }
 
   .animate-scroll:hover {
@@ -68,41 +67,38 @@ html, body {
   /* text styles */
 
   p {
-    @apply lg:text-lg  text-[16px] text-white;
+    @apply lg:text-[20px]  text-[16px] text-lightPurple font-normal ;
   }
 
   ul,
   li,
   a {
-    @apply text-[16px]  list-none text-white opacity-90;
+    @apply text-[14px]  list-none text-lightPurple font-light
   }
 
-  ul,
-  li:hover,
-  a:hover {
-    @apply text-yellow opacity-100;
+ 
+
+  a:hover{
+    @apply text-purple
   }
 
   h1 {
-    @apply sm:text-6xl text-white text-3xl;
+    @apply sm:text-5xl font-bold text-lightPurple text-[32px];
   }
 
   h2 {
-    @apply sm:text-3xl text-white text-[20px];
+    @apply sm:text-[32px] font-bold text-lightPurple text-[20px];
   }
 
   /* button style */
-  .btn-yellow {
-    @apply text-black bg-yellow py-[12px] px-[22px]  rounded-xl border-black border-2;
+  .btn-purple {
+    @apply text-lightPurple  py-[12px] px-[36px]  rounded-full bg-purple  ;
   }
   .btn-white {
-    @apply text-black bg-white py-[12px] px-[22px]  rounded-xl border-black border-2;
+    @apply text-black bg-lightPurple py-[12px] px-[22px]  rounded-xl border-black border-2;
   }
   .btn:hover {
-    @apply text-white bg-black py-[12px] px-[22px]  rounded-xl border-white border-2 duration-500 ease-in-out;
-  }
-  .active {
-    @apply text-white bg-black py-[12px] px-[22px]  rounded-xl border-white border-2 duration-500 ease-in-out;
+    @apply text-white   bg-blue  duration-500 ease-in-out;
   }
 
   img {
@@ -112,11 +108,5 @@ html, body {
   ::-webkit-scrollbar {
     @apply hidden;
   }
-  .footer-form {
-    @apply my-[10px] border-gray-300 border-[1px] rounded-[9px] p-2;
-  }
 
-  .form {
-    @apply border-gray-300 border-[1px] rounded-[9px] p-2;
-  }
 }

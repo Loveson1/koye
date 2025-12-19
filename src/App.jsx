@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import Layout from "./layout";
 import React from "react";
 import ScrollToTop from "./components/scroll-to-top";
@@ -6,36 +6,35 @@ import { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
 
-const LandingPage  = React.lazy(()=> import("./webpages/landing-page"));
-const ResourcePage = React.lazy(()=> import("./webpages/resources-page"));
-const ContactPage = React.lazy(()=> import("./webpages/contact"));
-const AboutPage = React.lazy(()=> import("./webpages/about"));
-const PartnershipPage = React.lazy(()=> import("./webpages/partnership"));
+const LandingPage = React.lazy(() => import("./webpages/landing-page"));
+const Approach = React.lazy(() => import("./webpages/approach"));
+const ContactPage = React.lazy(() => import("./webpages/contact"));
+const Pricing = React.lazy(() => import("./webpages/price"));
+const How = React.lazy(() => import("./webpages/how-it-works"));
+const Premium = React.lazy(() => import("./webpages/premium"));
 function App() {
 
-    useEffect(() => {
-    AOS.init({
-      duration: 1000, // animation duration in ms
-      offset: 120,
-      once:"true"
-    });
-  }, []);
-
-
   return (
-    <React.Suspense fallback={<div className="flex justify-center items-center font-bold text-blue h-screen">Loading...</div>}>
-    <ScrollToTop/>
-    <Routes>
-      {/* Layout wrapper */}
-      <Route path="/" element={<Layout />}>
-        <Route index element={<Navigate to="home" replace />} />
-        <Route path="home" element={<LandingPage />} />
-        <Route path="about" element={<AboutPage />} />
-        <Route path="resource" element={<ResourcePage />} />
-        <Route path="contact" element={<ContactPage />} />
-        <Route path="partnership" element={<PartnershipPage />} />
-      </Route>
-    </Routes>
+    <React.Suspense
+      fallback={
+        <div className="flex justify-center items-center font-bold text-blue h-screen">
+          Loading...
+        </div>
+      }
+    >
+      <ScrollToTop />
+      <Routes>
+        {/* Layout wrapper */}
+        <Route path="/" element={<Layout />}>
+          <Route index element={<Navigate to="home" replace />} />
+          <Route path="home" element={<LandingPage />} />
+          <Route path="approach" element={<Approach />} />
+          <Route path="how" element={<How />} />
+          <Route path="contact" element={<ContactPage />} />
+          <Route path="price" element={<Pricing />} />
+          <Route path="premium" element={<Premium />} />
+        </Route>
+      </Routes>
     </React.Suspense>
   );
 }
